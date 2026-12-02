@@ -567,6 +567,14 @@ tiers = ["personal"]
 profiles = ["personal"]
 
 [[packages]]
+key = "gmp-ecm"
+section = "personal"
+brew = "gmp-ecm"
+comment = "Elliptic-curve factoring (the factordb worker)"
+tiers = ["personal"]
+profiles = ["personal"]
+
+[[packages]]
 key = "warp"
 section = "cask"
 cask = "warp"
