@@ -408,6 +408,13 @@ comment = "YAML linter"
 tiers = ["quality"]
 
 [[packages]]
+key = "yamlfmt"
+section = "quality"
+brew = "yamlfmt"
+comment = "YAML formatter (the homelab repo's pre-commit hook runs it)"
+tiers = ["quality"]
+
+[[packages]]
 key = "gitleaks"
 section = "quality"
 brew = "gitleaks"
