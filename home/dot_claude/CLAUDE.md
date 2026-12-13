@@ -48,6 +48,18 @@ never commit directly on `main` or share a branch with another session.
 - Consent is pre-granted — create the worktree without asking
 - Follow `superpowers:using-git-worktrees` for full setup details
 
+Clean up after yourself: remove a worktree and delete its local branch, without asking, once the branch is done.
+A branch is done when its work is merged, or when I've said it won't be merged.
+Anything else stays, however stale it looks.
+
+- Check "merged" before deleting: the PR is merged (`gh pr view <branch> --json state`), or the branch shows in `git branch --merged main`.
+  A squash-merged branch won't show in `--merged`, so use the PR state for those.
+- Use `git worktree remove <path>`, then `git branch -d <branch>`.
+  Use `git branch -D` only for a branch I said won't be merged, or a squash-merged one whose PR is merged.
+- `git worktree remove --force` throws away uncommitted changes, so it needs my approval and still prompts.
+  If a done worktree has any, list them and ask me; once I approve, force the removal.
+- Only delete branches and worktrees you or I created for the work; never another session's in-progress ones.
+
 # Parallel subagents
 
 Default to dispatching multiple subagents in parallel (single message, multiple tool calls) whenever the pending work is genuinely independent —
