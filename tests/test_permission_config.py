@@ -91,10 +91,9 @@ class RenderedSettings(unittest.TestCase):
         self.assertEqual([h["command"] for h in bash],
                          ['"$HOME/.claude/hooks/permission-prefilter.py"'])
 
-    def test_branch_delete_denied_in_every_form(self):
-        for head in ("git", "rtk git", "chezmoi git"):
-            with self.subTest(head=head):
-                self.assertIn("Bash(%s branch -D *)" % head, self.deny)
+    def test_branch_delete_not_denied(self):
+        # Claude may delete merged or abandoned branches (~/.claude/CLAUDE.md).
+        self.assertFalse([r for r in self.deny if " branch " in r])
 
 
 @unittest.skipUnless(shutil.which("chezmoi"), "needs chezmoi")
@@ -286,6 +285,9 @@ class RenderedPolicy(unittest.TestCase):
             "git restore --staged README.md",
             "git stash",
             "git worktree remove .worktrees/x",
+            "git branch -d feature",
+            "git branch -D feature",
+            "rtk git branch --delete feature",
             "git log -S clean --oneline",
             "gh pr view 12",
             "gh pr merge 12 --squash",
