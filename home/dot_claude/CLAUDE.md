@@ -56,8 +56,8 @@ Anything else stays, however stale it looks.
   A squash-merged branch won't show in `--merged`, so use the PR state for those.
 - Use `git worktree remove <path>`, then `git branch -d <branch>`.
   Use `git branch -D` only for a branch I said won't be merged, or a squash-merged one whose PR is merged.
-- `git worktree remove --force` still prompts, because it throws away uncommitted changes.
-  If a done worktree has any, tell me what they are rather than forcing it.
+- `git worktree remove --force` throws away uncommitted changes, so it needs my approval and still prompts.
+  If a done worktree has any, list them and ask me; once I approve, force the removal.
 - Only delete branches and worktrees you or I created for the work; never another session's in-progress ones.
 
 # Parallel subagents
