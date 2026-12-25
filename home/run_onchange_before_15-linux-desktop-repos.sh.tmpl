@@ -106,6 +106,15 @@ Signed-By: $KEYRINGS/tailscale-archive-keyring.gpg
 EOF
 else warn "tailscale key fetch failed"; fi
 
+# ── Claude Desktop ─────────────────────────────────────────────────────────
+# Key path and .list format match Anthropic's install guide, not the deb822 form
+# above: a second entry for this repo with another Signed-By breaks `apt update`.
+CLAUDE_KEY=/usr/share/keyrings/claude-desktop-archive-keyring.asc
+if sudo "$CURL" -fsSLo "$CLAUDE_KEY" https://downloads.claude.ai/claude-desktop/key.asc; then
+    echo "deb [arch=amd64,arm64 signed-by=$CLAUDE_KEY] https://downloads.claude.ai/claude-desktop/apt/stable stable main" |
+        sudo tee /etc/apt/sources.list.d/claude-desktop.list >/dev/null
+else warn "claude-desktop key fetch failed"; fi
+
 # ── Flatpak + Flathub (for the Brewfile's `flatpak` GUI entries) ───────────
 if ! command -v flatpak >/dev/null; then
     sudo apt-get update -qq && sudo apt-get install -y flatpak || warn "flatpak install failed"
