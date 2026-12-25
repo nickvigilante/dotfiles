@@ -26,6 +26,7 @@ libxkbcommon-x11-dev
 #   code (VS Code)        -> packages.microsoft.com
 #   warp-terminal         -> releases.warp.dev
 #   tailscale             -> pkgs.tailscale.com
+#   claude-desktop        -> downloads.claude.ai
 #   ghostty               -> Ubuntu 26.04+ official archive (no vendor repo)
 #   flatpak               -> runtime only; Flathub GUI apps come via the Brewfile
 # NOTE: names only, one per line — the installer extracts via `grep -Ev '^#|^$'`,
@@ -37,3 +38,4 @@ warp-terminal
 tailscale
 ghostty
 flatpak
+claude-desktop
