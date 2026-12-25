@@ -476,8 +476,10 @@ jobs:
         run: |
           set -euo pipefail
           echo "Results: $RESULTS"
-          if printf '%s' "$RESULTS" | grep -qE '"(failure|cancelled)"'; then
-            echo "error: one or more required jobs failed or were cancelled" >&2
+          # An allowlist: GitHub also reports results such as "abandoned", for a
+          # job that no runner ever picked up.
+          if ! jq -e 'all(. == "success" or . == "skipped")' <<<"$RESULTS" >/dev/null; then
+            echo "error: one or more required jobs did not succeed" >&2
             exit 1
           fi
           echo "All required jobs passed or were skipped."
