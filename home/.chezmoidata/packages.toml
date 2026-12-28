@@ -619,14 +619,6 @@ tiers = ["gui", "personal"]
 profiles = ["personal"]
 
 [[packages]]
-key = "openscad@snapshot"
-section = "cask"
-cask = "openscad@snapshot"
-comment = "Code-based CAD for 3D prints (stable cask is disabled: fails Gatekeeper)"
-tiers = ["gui", "personal"]
-profiles = ["personal"]
-
-[[packages]]
 key = "bambu-studio"
 section = "cask"
 cask = "bambu-studio"
@@ -920,12 +912,6 @@ tiers = ["gui"]
 key = "yzhang.markdown-all-in-one"
 section = "vscode"
 vscode = "yzhang.markdown-all-in-one"
-tiers = ["gui"]
-
-[[packages]]
-key = "github.copilot-chat"
-section = "vscode"
-vscode = "github.copilot-chat"
 tiers = ["gui"]
 
 [[packages]]
